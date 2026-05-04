@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #0a0f1c;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+/* animated grid background */
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: moveGrid 10s linear infinite;
+    z-index: -1;
+}
+
+@keyframes moveGrid {
+    from { transform: translateY(0px); }
+    to { transform: translateY(60px); }
+}
+
+.container {
+    padding: 60px;
+    text-align: center;
+}
+
+/* header */
+header h1 {
+    font-size: 42px;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #00ffe1, #00a3ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: #9aa4b2;
+    margin-top: 10px;
+}
+
+/* grid */
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 50px;
+}
+
+/* cards */
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(12px);
+    text-align: left;
+    transition: 0.3s;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 255, 225, 0.4);
+    box-shadow: 0 10px 30px rgba(0, 255, 225, 0.1);
+}
+
+/* status dot */
+.dot {
+    width: 10px;
+    height: 10px;
+    background: #00ff88;
+    border-radius: 50%;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    box-shadow: 0 0 10px #00ff88;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.card p {
+    color: #aab4c0;
+    font-size: 14px;
+}
+
+/* footer */
+footer {
+    margin-top: 50px;
+    color: #00ff88;
+    font-size: 18px;
+}
